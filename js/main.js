@@ -80,5 +80,29 @@ document.querySelectorAll("[data-split]").forEach((line) => {
   });
 });
 
+// ---------- 3D card: хулганы байрлалаар эргэнэ ----------
+const card3d = document.getElementById("card3d");
+const canHover = window.matchMedia("(hover: hover)").matches;
+
+if (card3d && canHover && !reduceMotion) {
+  const MAX_TILT = 16; // градус
+
+  card3d.addEventListener("pointermove", (e) => {
+    const rect = card3d.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 ... 0.5
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card3d.classList.add("is-active");
+    card3d.style.setProperty("--ry", `${x * MAX_TILT * 2}deg`);
+    card3d.style.setProperty("--rx", `${-y * MAX_TILT * 2}deg`);
+    card3d.style.setProperty("--gx", `${(x + 0.5) * 100}%`);
+    card3d.style.setProperty("--gy", `${(y + 0.5) * 100}%`);
+  });
+
+  card3d.addEventListener("pointerleave", () => {
+    card3d.classList.remove("is-active");
+    ["--rx", "--ry", "--gx", "--gy"].forEach((name) => card3d.style.removeProperty(name));
+  });
+}
+
 // ---------- Footer year ----------
 document.getElementById("year").textContent = new Date().getFullYear();

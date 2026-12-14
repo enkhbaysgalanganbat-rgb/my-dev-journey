@@ -7,20 +7,20 @@
   --font-body: "Onest", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --fs-hero: clamp(2.6rem, 9vw, 4.5rem);
-  --fs-h2: clamp(1.8rem, 4vw, 2.6rem);
-  --fs-h3: clamp(1.15rem, 2vw, 1.4rem);
-  --fs-lead: 1.1rem;
+  --fs-hero: clamp(3.2rem, 15vw, 11rem);
+  --fs-h2: clamp(2.2rem, 7vw, 5.5rem);
+  --fs-h3: clamp(1.25rem, 3vw, 1.75rem);
+  --fs-lead: clamp(1.05rem, 2vw, 1.35rem);
   --fs-small: 0.85rem;
 
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 2.5rem;
-  --space-5: clamp(3.5rem, 7vw, 6rem);
+  --space-5: clamp(4rem, 10vw, 8rem);
 
   --container: 1200px;
-  --radius: 8px;
+  --radius: 4px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -108,8 +108,10 @@ img {
 .eyebrow,
 .label,
 .section-num {
+  font-family: var(--font-mono);
   font-size: var(--fs-small);
-  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 .label {
@@ -117,7 +119,8 @@ img {
 }
 
 .section-num {
-  margin-bottom: 0.25rem;
+  color: var(--accent);
+  margin-bottom: var(--space-2);
 }
 
 .text-link {
@@ -151,7 +154,7 @@ button:hover .arrow {
   min-height: 48px;
   padding: 0.8rem 1.6rem;
   border: 1px solid var(--text);
-  border-radius: var(--radius);
+  border-radius: 999px;
   background: transparent;
   color: var(--text);
   font: 600 1rem var(--font-body);
@@ -207,7 +210,8 @@ button:hover .arrow {
   gap: 0.75rem;
 }
 .logo {
-  font: 700 1rem var(--font-display);
+  font: 700 1.35rem var(--font-display);
+  letter-spacing: -0.04em;
   text-decoration: none;
   margin-right: auto;
 }
@@ -305,9 +309,10 @@ button:hover .arrow {
 }
 .hero-title {
   font-size: var(--fs-hero);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
   margin: var(--space-2) 0 var(--space-3);
+  text-transform: uppercase;
 }
 .hero-line {
   display: block;
@@ -318,7 +323,8 @@ button:hover .arrow {
   transition: transform 0.45s var(--ease), color 0.3s;
 }
 .hero-title:hover .char:hover {
-  transform: translateY(-0.05em);
+  transform: translateY(-0.08em);
+  color: var(--accent);
 }
 .hero-statement {
   font-size: var(--fs-lead);
@@ -406,14 +412,14 @@ button:hover .arrow {
   gap: 0.4rem;
 }
 .tag-list li {
-  font: 0.85rem var(--font-body);
+  font: 0.8rem var(--font-mono);
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0.2rem 0.7rem;
 }
 
 .scroll-indicator {
-  display: none !important;
+  display: none;
   align-items: center;
   gap: 0.75rem;
   font: 0.75rem var(--font-mono);
@@ -442,6 +448,116 @@ button:hover .arrow {
 @keyframes scroll-dot {
   to {
     top: 100%;
+  }
+}
+
+/* ---------- 3D card ---------- */
+.card3d {
+  --rx: 4deg;
+  --ry: -10deg;
+  --gx: 30%;
+  --gy: 20%;
+  perspective: 1100px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+.card3d-inner {
+  position: relative;
+  aspect-ratio: 5 / 7;
+  padding: 1.75rem;
+  border-radius: 22px;
+  background-color: var(--surface);
+  background-image: linear-gradient(var(--border-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+  background-size: 36px 36px;
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.45);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s ease-out;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card3d.is-active .card3d-inner {
+  transition: transform 0.08s linear;
+}
+.card3d-top {
+  display: flex;
+  justify-content: space-between;
+  font: 600 0.85rem var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  transform: translateZ(30px);
+}
+.card3d-brand {
+  font: 700 1.4rem var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+.card3d-chip {
+  position: absolute;
+  top: 5.5rem;
+  left: 1.75rem;
+  width: 54px;
+  height: 40px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #d9b26a, #a8823d);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+  transform: translateZ(40px);
+}
+.card3d-circle {
+  position: absolute;
+  top: 12%;
+  right: 10%;
+  width: 42%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateZ(20px);
+}
+.card3d-code {
+  font: 700 clamp(3.5rem, 9vw, 5.5rem) / 1 var(--font-display);
+  letter-spacing: -0.06em;
+  color: var(--text);
+  transform: translateZ(50px);
+  margin-top: auto;
+}
+.card3d-body {
+  transform: translateZ(70px);
+  margin-top: 1rem;
+}
+.card3d-label {
+  font: 600 0.75rem var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.card3d-name {
+  font: 700 clamp(1.5rem, 3vw, 2rem) / 1.1 var(--font-display);
+  letter-spacing: -0.02em;
+  margin: 0.25rem 0;
+}
+.card3d-role {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.card3d-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.22), transparent 55%);
+  transform: translateZ(1px);
+}
+
+.hero-visual .visual-caption {
+  margin-top: 2rem;
+  text-align: center;
+}
+@media (hover: none) {
+  .hero-visual .visual-caption {
+    display: none;
   }
 }
 
@@ -526,11 +642,19 @@ button:hover .arrow {
   align-items: start;
 }
 .topic-num {
-  font: 600 1rem / 2.2 var(--font-mono);
-  color: var(--muted);
+  font: 700 clamp(2.5rem, 9vw, 6rem) / 0.85 var(--font-display);
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--muted);
+  transition: color 0.35s, -webkit-text-stroke-color 0.35s;
+}
+.topic:hover .topic-num,
+.topic.is-open .topic-num {
+  color: var(--accent);
+  -webkit-text-stroke-color: var(--accent);
 }
 .topic-title {
-  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  font-size: clamp(1.6rem, 5vw, 3.2rem);
 }
 .topic-toggle {
   width: 100%;
@@ -554,7 +678,9 @@ button:hover .arrow {
   transform: translateX(8px);
 }
 .topic-toggle-hint {
-  font: 500 0.85rem var(--font-body);
+  font: 500 0.75rem var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--muted);
   margin-left: auto;
 }
@@ -759,12 +885,14 @@ button:hover .arrow {
   padding-left: 1rem;
 }
 .gh-stats dt {
-  font: 0.85rem var(--font-body);
+  font: 0.75rem var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: var(--muted);
 }
 .gh-stats dd {
   margin: 0;
-  font: 700 1.6rem / 1.2 var(--font-display);
+  font: 700 clamp(1.8rem, 5vw, 3rem) / 1.1 var(--font-display);
 }
 .repo-list {
   list-style: none;
@@ -851,13 +979,14 @@ button:hover .arrow {
   color: var(--accent);
 }
 .next-word {
-  font-size: clamp(1.5rem, 4vw, 2.2rem);
-  letter-spacing: -0.01em;
-  line-height: 1.1;
+  font-size: clamp(3rem, 14vw, 9rem);
+  letter-spacing: -0.04em;
+  line-height: 0.9;
   transition: transform 0.5s var(--ease), color 0.3s;
 }
 .next-item:hover .next-word {
-  transform: translateX(6px);
+  transform: translateX(12px);
+  color: var(--accent);
 }
 .next-item p {
   color: var(--muted);
@@ -871,7 +1000,8 @@ button:hover .arrow {
 }
 .coffee-total {
   margin-top: var(--space-3);
-  font: 700 1.5rem var(--font-display);
+  font: 700 clamp(1.6rem, 5vw, 2.6rem) var(--font-display);
+  letter-spacing: -0.02em;
 }
 .fine-print {
   margin-top: var(--space-2);
@@ -884,7 +1014,9 @@ button:hover .arrow {
   margin: 0 0 var(--space-2);
 }
 .cup-fieldset legend {
-  font: 600 0.9rem var(--font-body);
+  font: 600 0.85rem var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: var(--muted);
   margin-bottom: 0.75rem;
 }
@@ -1068,7 +1200,8 @@ button:hover .arrow {
   gap: 0.5rem;
 }
 .footer-brand {
-  font: 700 1.25rem / 1.2 var(--font-display);
+  font: 700 clamp(2rem, 8vw, 4.5rem) / 1 var(--font-display);
+  letter-spacing: -0.03em;
 }
 
 /* ---------- Reveal animations (only when JS is on) ---------- */

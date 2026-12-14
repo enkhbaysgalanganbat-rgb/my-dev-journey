@@ -28,6 +28,10 @@ const I18N = {
     "hero.name": "Энхбаясгалан",
     "hero.intro": "Би СЭЗИС-ийн Мэдээллийн системийн менежментийн оюутан. Энэ хичээлээр вэб сайтыг эхнээс нь хийж, интернэтэд гаргах хүртэл сурсан.",
     "hero.stackLabel": "Ашигласан зүйлс",
+    "card.alt": "Энхбаясгалангийн нэрийн карт",
+    "card.label": "Оюутан хөгжүүлэгч",
+    "card.role": "Мэдээллийн системийн менежмент, СЭЗИС",
+    "card.hint": "Хулганаа карт дээр хөдөлгөөд үзээрэй",
 
     "journey.title": "Юу сурсан бэ",
     "journey.lead": "Хичээлийн 7 сэдэв. Дээр нь дарвал код болон жишээ нь гарч ирнэ.",
@@ -148,6 +152,10 @@ const I18N = {
     "hero.name": "Enkhbayasgalan",
     "hero.intro": "I am an Information Systems Management student at UFE. In this course I learned to build a website from the start and put it online.",
     "hero.stackLabel": "What I used",
+    "card.alt": "Name card of Enkhbayasgalan",
+    "card.label": "Student developer",
+    "card.role": "Information Systems Management, UFE",
+    "card.hint": "Move your mouse over the card",
 
     "journey.title": "What I learned",
     "journey.lead": "Seven topics from the course. Click one to see the code and an example.",

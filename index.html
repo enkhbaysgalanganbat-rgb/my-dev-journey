@@ -40,7 +40,7 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="logo" href="#top" aria-label="MY DEV JOURNEY — top">MY DEV JOURNEY</a>
+      <a class="logo" href="#top" aria-label="MY DEV JOURNEY — top">MDJ<span class="accent-dot">.</span></a>
 
       <button
         class="menu-btn"
@@ -79,9 +79,9 @@
         <div class="hero-copy">
           <p class="eyebrow reveal" data-i18n="hero.eyebrow"></p>
 
-          <h1 id="hero-title" class="hero-title" aria-label="MY DEV JOURNEY">
+          <h1 id="hero-title" class="hero-title" aria-label="MY DEV JOURNEY.">
             <span class="hero-line" aria-hidden="true" data-split>MY DEV</span>
-            <span class="hero-line" aria-hidden="true" data-split>JOURNEY</span>
+            <span class="hero-line hero-line--indent" aria-hidden="true" data-split>JOURNEY<span class="accent-dot">.</span></span>
           </h1>
 
           <p class="hero-statement reveal" data-i18n="hero.statement"></p>
@@ -92,6 +92,27 @@
             </a>
           </div>
         </div>
+
+        <figure class="hero-visual reveal">
+          <div class="card3d" id="card3d" role="img" data-i18n-attr="aria-label:card.alt">
+            <div class="card3d-inner">
+              <div class="card3d-top" aria-hidden="true">
+                <span class="card3d-brand">MDJ<span class="accent-dot">.</span></span>
+                <span>SWE334 / 2026</span>
+              </div>
+              <span class="card3d-chip" aria-hidden="true"></span>
+              <span class="card3d-circle" aria-hidden="true"></span>
+              <p class="card3d-code" aria-hidden="true">&lt;/&gt;</p>
+              <div class="card3d-body" aria-hidden="true">
+                <p class="card3d-label" data-i18n="card.label"></p>
+                <p class="card3d-name" data-i18n="hero.name"></p>
+                <p class="card3d-role" data-i18n="card.role"></p>
+              </div>
+              <span class="card3d-glare" aria-hidden="true"></span>
+            </div>
+          </div>
+          <figcaption class="visual-caption" data-i18n="card.hint"></figcaption>
+        </figure>
 
         <div id="about" class="hero-about reveal">
           <p class="label" data-i18n="hero.aboutLabel"></p>
@@ -110,6 +131,10 @@
         </div>
       </div>
 
+      <a class="scroll-indicator" href="#journey">
+        <span data-i18n="hero.scroll"></span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
     </section>
 
     <!-- 02 LEARNING JOURNEY -->
@@ -336,7 +361,7 @@ if (button) {
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-brand">Энхбаясгалан</p>
+      <p class="footer-brand">MY DEV JOURNEY<span class="accent-dot">.</span></p>
       <p data-i18n="footer.tagline"></p>
       <p class="fine-print"><span data-i18n="footer.built"></span>, <span id="year"></span></p>
       <a class="text-link" href="#top">
