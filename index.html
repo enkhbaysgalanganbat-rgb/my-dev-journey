@@ -195,22 +195,23 @@
 
         <div class="bug-evidence reveal">
           <p class="label" data-i18n="bugs.errorLabel"></p>
-          <!-- TODO: Console-д гарсан жинхэнэ алдааны мессежээ энд бичнэ -->
-          <pre class="error-box"><code>TODO: Uncaught TypeError: Cannot read properties of null (reading '...')</code></pre>
+          <pre class="error-box"><code>POST /api/invoice 404 (Not Found)
+{"error":{"code":"not_found","message":"The requested API endpoint was not found."}}</code></pre>
 
           <p class="label"><span class="badge badge--bad" data-i18n="bugs.before"></span></p>
-          <!-- TODO: Алдаатай байсан кодоо энд хуулна -->
-          <pre class="code-block"><code data-highlight>// TODO: paste the code that was broken
-const button = document.querySelector("#donate");
-button.addEventListener("click", handleClick);</code></pre>
+          <pre class="code-block"><code data-highlight># api хавтас компьютер дээр байсан ч push хийгээгүй
+# GitHub дээр: assets css data js index.html README.md
+
+fetch("/api/invoice", { method: "POST" })
+// 404 Not Found</code></pre>
 
           <p class="label"><span class="badge badge--good" data-i18n="bugs.after"></span></p>
-          <!-- TODO: Зассан кодоо энд хуулна -->
-          <pre class="code-block"><code data-highlight>// TODO: paste the fixed code
-const button = document.querySelector("#donate");
-if (button) {
-  button.addEventListener("click", handleClick);
-}</code></pre>
+          <pre class="code-block"><code data-highlight>git status   # api/ хавтас нэмэгдээгүйг харлаа
+git add .
+git commit -m "QPay QR"
+git push
+
+# Vercel дээр: fetch("/api/invoice") 200, QR гарлаа</code></pre>
 
           <p class="label" data-i18n="bugs.explainLabel"></p>
           <p class="bug-text" data-i18n="bugs.explain"></p>

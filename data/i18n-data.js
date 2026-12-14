@@ -1,6 +1,5 @@
 /*
  * Сайтын бүх текст: mn = Монгол, en = English.
- * TODO гэсэн мөрүүдийг өөрөө бөглөнө.
  * {name}, {cups} гэх мэтийг JS орлуулна, устгахгүй.
  */
 const I18N = {
@@ -51,21 +50,21 @@ const I18N = {
 
     "bugs.title": "Хамгийн их гацсан алдаа",
     "bugs.categoryLabel": "Хаана гарсан",
-    "bugs.category": "TODO: жишээ нь JavaScript",
-    "bugs.story": "TODO: Юу хийж байхад алдаа гарсан бэ",
+    "bugs.category": "Deploy, Vercel",
+    "bugs.story": "Кофе хэсэгт QPay QR нэмээд сайтаа Vercel дээр нээхэд Хандивлах товч дарсан ч QR гарч ирэхгүй байлаа. Компьютер дээрээ код зөв харагдаж байсан тул эхлээд яагаад болохгүй байгааг ойлгосонгүй.",
     "bugs.step1": "Юу болсон",
-    "bugs.step1Body": "TODO: Дэлгэц дээр юу харагдсан, Console юу гэж бичсэн",
+    "bugs.step1Body": "QR-ын оронд QR одоогоор ажиллахгүй байна гэсэн мессеж гарч, Network хэсэгт /api/invoice хүсэлт 404 алдаа буцааж байсан.",
     "bugs.step2": "Хаанаас болсон",
-    "bugs.step2Body": "TODO: HTML, CSS, JS, deploy-ийн аль нь",
+    "bugs.step2Body": "JavaScript код зөв байсан тул асуудал deploy хэсэгт байна гэж үзсэн.",
     "bugs.step3": "Шалтгаан",
-    "bugs.step3Body": "TODO: Яг юунаас болсон",
+    "bugs.step3Body": "GitHub дээр орж үзэхэд api хавтас огт байгаагүй. Шинэ файлуудаа commit, push хийгээгүй учраас Vercel сервер функцгүй сайт гаргасан байсан.",
     "bugs.step4": "Яаж зассан",
-    "bugs.step4Body": "TODO: Юуг өөрчилсөн, ажилласан эсэхийг яаж шалгасан",
+    "bugs.step4Body": "git add . хийж бүх файлаа нэмээд дахин push хийсэн. Vercel шинээр deploy хийсний дараа Хандивлах дарахад QR гарч ирснийг шалгасан.",
     "bugs.errorLabel": "Алдааны мессеж",
     "bugs.before": "Засахаас өмнө",
     "bugs.after": "Зассаны дараа",
     "bugs.explainLabel": "Яагаад ажилласан бэ",
-    "bugs.explain": "TODO: Засвар яагаад ажилласан бэ",
+    "bugs.explain": "Vercel зөвхөн GitHub дээр байгаа файлуудыг л байршуулдаг. Компьютер дээр байгаа ч push хийгээгүй файл сайт дээр байхгүй гэсэн үг. Одоо push хийхийн өмнө git status-аар бүх файл орсон эсэхийг шалгадаг болсон.",
 
     "api.title": "GitHub-ээс өгөгдөл татах",
     "api.lead": "GitHub API-аас миний профайл, репонуудыг fetch-ээр татаж харуулж байна.",
@@ -175,21 +174,21 @@ const I18N = {
 
     "bugs.title": "The bug I got stuck on",
     "bugs.categoryLabel": "Where it happened",
-    "bugs.category": "TODO: e.g. JavaScript",
-    "bugs.story": "TODO: What were you doing when it happened",
+    "bugs.category": "Deploy, Vercel",
+    "bugs.story": "After adding a QPay QR to the coffee section, I opened the site on Vercel and clicked Donate, but no QR appeared. The code looked fine on my computer, so at first I did not understand why it failed.",
     "bugs.step1": "What happened",
-    "bugs.step1Body": "TODO: What you saw on the screen and in the console",
+    "bugs.step1Body": "Instead of the QR, a message said the QR was not available, and in the Network tab the /api/invoice request returned a 404 error.",
     "bugs.step2": "Where it came from",
-    "bugs.step2Body": "TODO: HTML, CSS, JS or deploy",
+    "bugs.step2Body": "The JavaScript was correct, so I decided the problem was in the deploy.",
     "bugs.step3": "The cause",
-    "bugs.step3Body": "TODO: What exactly caused it",
+    "bugs.step3Body": "When I checked GitHub, the api folder was not there at all. I had not committed and pushed the new files, so Vercel deployed the site without the server functions.",
     "bugs.step4": "How I fixed it",
-    "bugs.step4Body": "TODO: What you changed and how you checked it",
+    "bugs.step4Body": "I added all files with git add . and pushed again. After Vercel deployed again, I clicked Donate and checked that the QR appeared.",
     "bugs.errorLabel": "Error message",
     "bugs.before": "Before",
     "bugs.after": "After",
     "bugs.explainLabel": "Why it works",
-    "bugs.explain": "TODO: Why the fix works",
+    "bugs.explain": "Vercel only deploys the files that are on GitHub. A file on my computer that I did not push does not exist on the live site. Now I check with git status that every file is included before I push.",
 
     "api.title": "Getting data from GitHub",
     "api.lead": "My profile and repos, loaded from the GitHub API with fetch.",
