@@ -1,46 +1,46 @@
-/* Dark (default) / Light themes — CSS variables */
+/* Бараан / Цайвар өнгө: энгийн хар цагаан */
 :root,
 [data-theme="dark"] {
-  --bg: #010101;
-  --surface: #181818;
-  --surface-2: #232323;
-  --text: #f4f3ef;
-  --muted: #9a9c92; /* #81837A-аас бага зэрэг цайвар: контраст 4.5+ */
-  --border: #5c5c5c;
-  --border-soft: #2c2c2c;
-  --accent: #d9804a; /* muted warm orange */
-  --accent-text: #010101;
-  --warm: #1a1410;
-  --code-bg: #0e0e0e;
-  --code-text: #e8e6df;
-  --tok-comment: #7c7e75;
-  --tok-string: #c9b27c;
-  --tok-keyword: #d9804a;
-  --tok-number: #a7c4a0;
-  --tok-tag: #9fb6d8;
+  --bg: #121212;
+  --surface: #1b1b1b;
+  --surface-2: #222222;
+  --text: #ececec;
+  --muted: #a3a3a3;
+  --border: #3a3a3a;
+  --border-soft: #2a2a2a;
+  --accent: #ececec;
+  --accent-text: #121212;
+  --warm: #161616;
+  --code-bg: #1b1b1b;
+  --code-text: #e6e6e6;
+  --tok-comment: #8a8a8a;
+  --tok-string: #c3d6a3;
+  --tok-keyword: #9cc3e6;
+  --tok-number: #e6c79c;
+  --tok-tag: #9cc3e6;
   --good: #8fc79a;
   --bad: #f08a7a;
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg: #d6d6d1;
-  --surface: #c2c3bb;
-  --surface-2: #e4e4df;
-  --text: #171717;
-  --muted: #4d4f47; /* #81837A нь цайвар дэвсгэр дээр контраст хүрэхгүй */
-  --border: #5c5c5c;
-  --border-soft: #b3b4ac;
-  --accent: #9a4a1c; /* цайвар дэвсгэр дээр уншигдах бараан улбар шар */
-  --accent-text: #f4f3ef;
-  --warm: #ddd5c8;
-  --code-bg: #181818;
-  --code-text: #f4f3ef;
-  --tok-comment: #8d8f86;
-  --tok-string: #d8c08a;
-  --tok-keyword: #e48d55;
-  --tok-number: #a7c4a0;
-  --tok-tag: #9fb6d8;
+  --bg: #ffffff;
+  --surface: #f5f5f4;
+  --surface-2: #f5f5f4;
+  --text: #1a1a1a;
+  --muted: #5c5c5c;
+  --border: #d9d9d9;
+  --border-soft: #ebebeb;
+  --accent: #1a1a1a;
+  --accent-text: #ffffff;
+  --warm: #fafaf9;
+  --code-bg: #f5f5f4;
+  --code-text: #1a1a1a;
+  --tok-comment: #6b6b6b;
+  --tok-string: #2f6b1f;
+  --tok-keyword: #1f4f8a;
+  --tok-number: #8a4f1f;
+  --tok-tag: #1f4f8a;
   --good: #1e6b3a;
   --bad: #a3271a;
   color-scheme: light;

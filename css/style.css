@@ -3,24 +3,24 @@
    Breakpoints → responsive.css
    ========================================================= */
 :root {
-  --font-display: "Inter", system-ui, sans-serif; /* Inter: Монгол, англи хоёуланд тохиромжтой */
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Noto Sans", system-ui, sans-serif; /* Монгол, англи хоёуланд тохиромжтой */
+  --font-body: "Noto Sans", system-ui, sans-serif;
+  --font-mono: "Noto Sans Mono", ui-monospace, monospace;
 
-  --fs-hero: clamp(3.2rem, 15vw, 11rem);
-  --fs-h2: clamp(2.2rem, 7vw, 5.5rem);
-  --fs-h3: clamp(1.25rem, 3vw, 1.75rem);
-  --fs-lead: clamp(1.05rem, 2vw, 1.35rem);
+  --fs-hero: clamp(2.6rem, 9vw, 4.5rem);
+  --fs-h2: clamp(1.8rem, 4vw, 2.6rem);
+  --fs-h3: clamp(1.15rem, 2vw, 1.4rem);
+  --fs-lead: 1.1rem;
   --fs-small: 0.85rem;
 
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 2.5rem;
-  --space-5: clamp(4rem, 10vw, 8rem);
+  --space-5: clamp(3.5rem, 7vw, 6rem);
 
   --container: 1200px;
-  --radius: 4px;
+  --radius: 8px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -108,10 +108,8 @@ img {
 .eyebrow,
 .label,
 .section-num {
-  font-family: var(--font-mono);
   font-size: var(--fs-small);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
   color: var(--muted);
 }
 .label {
@@ -119,8 +117,7 @@ img {
 }
 
 .section-num {
-  color: var(--accent);
-  margin-bottom: var(--space-2);
+  margin-bottom: 0.25rem;
 }
 
 .text-link {
@@ -154,7 +151,7 @@ button:hover .arrow {
   min-height: 48px;
   padding: 0.8rem 1.6rem;
   border: 1px solid var(--text);
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: transparent;
   color: var(--text);
   font: 600 1rem var(--font-body);
@@ -210,8 +207,7 @@ button:hover .arrow {
   gap: 0.75rem;
 }
 .logo {
-  font: 700 1.35rem var(--font-display);
-  letter-spacing: -0.04em;
+  font: 700 1rem var(--font-display);
   text-decoration: none;
   margin-right: auto;
 }
@@ -309,10 +305,9 @@ button:hover .arrow {
 }
 .hero-title {
   font-size: var(--fs-hero);
-  line-height: 0.88;
-  letter-spacing: -0.04em;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   margin: var(--space-2) 0 var(--space-3);
-  text-transform: uppercase;
 }
 .hero-line {
   display: block;
@@ -323,8 +318,7 @@ button:hover .arrow {
   transition: transform 0.45s var(--ease), color 0.3s;
 }
 .hero-title:hover .char:hover {
-  transform: translateY(-0.08em);
-  color: var(--accent);
+  transform: translateY(-0.05em);
 }
 .hero-statement {
   font-size: var(--fs-lead);
@@ -412,14 +406,14 @@ button:hover .arrow {
   gap: 0.4rem;
 }
 .tag-list li {
-  font: 0.8rem var(--font-mono);
+  font: 0.85rem var(--font-body);
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0.2rem 0.7rem;
 }
 
 .scroll-indicator {
-  display: none;
+  display: none !important;
   align-items: center;
   gap: 0.75rem;
   font: 0.75rem var(--font-mono);
@@ -532,19 +526,11 @@ button:hover .arrow {
   align-items: start;
 }
 .topic-num {
-  font: 700 clamp(2.5rem, 9vw, 6rem) / 0.85 var(--font-display);
-  letter-spacing: -0.03em;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--muted);
-  transition: color 0.35s, -webkit-text-stroke-color 0.35s;
-}
-.topic:hover .topic-num,
-.topic.is-open .topic-num {
-  color: var(--accent);
-  -webkit-text-stroke-color: var(--accent);
+  font: 600 1rem / 2.2 var(--font-mono);
+  color: var(--muted);
 }
 .topic-title {
-  font-size: clamp(1.6rem, 5vw, 3.2rem);
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
 }
 .topic-toggle {
   width: 100%;
@@ -568,9 +554,7 @@ button:hover .arrow {
   transform: translateX(8px);
 }
 .topic-toggle-hint {
-  font: 500 0.75rem var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 500 0.85rem var(--font-body);
   color: var(--muted);
   margin-left: auto;
 }
@@ -775,14 +759,12 @@ button:hover .arrow {
   padding-left: 1rem;
 }
 .gh-stats dt {
-  font: 0.75rem var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font: 0.85rem var(--font-body);
   color: var(--muted);
 }
 .gh-stats dd {
   margin: 0;
-  font: 700 clamp(1.8rem, 5vw, 3rem) / 1.1 var(--font-display);
+  font: 700 1.6rem / 1.2 var(--font-display);
 }
 .repo-list {
   list-style: none;
@@ -869,14 +851,13 @@ button:hover .arrow {
   color: var(--accent);
 }
 .next-word {
-  font-size: clamp(3rem, 14vw, 9rem);
-  letter-spacing: -0.04em;
-  line-height: 0.9;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
   transition: transform 0.5s var(--ease), color 0.3s;
 }
 .next-item:hover .next-word {
-  transform: translateX(12px);
-  color: var(--accent);
+  transform: translateX(6px);
 }
 .next-item p {
   color: var(--muted);
@@ -890,8 +871,7 @@ button:hover .arrow {
 }
 .coffee-total {
   margin-top: var(--space-3);
-  font: 700 clamp(1.6rem, 5vw, 2.6rem) var(--font-display);
-  letter-spacing: -0.02em;
+  font: 700 1.5rem var(--font-display);
 }
 .fine-print {
   margin-top: var(--space-2);
@@ -904,9 +884,7 @@ button:hover .arrow {
   margin: 0 0 var(--space-2);
 }
 .cup-fieldset legend {
-  font: 600 0.85rem var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font: 600 0.9rem var(--font-body);
   color: var(--muted);
   margin-bottom: 0.75rem;
 }
@@ -986,6 +964,63 @@ button:hover .arrow {
 [data-theme="dark"] .thanks {
   background: var(--surface);
 }
+.qr-panel {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.qr-panel .label:first-child {
+  margin-top: 0;
+}
+.qr-image {
+  width: 220px;
+  height: 220px;
+  padding: 10px;
+  background: #ffffff; /* QR уншигдахын тулд үргэлж цагаан */
+  border-radius: var(--radius);
+}
+.qr-amount {
+  margin-top: var(--space-2);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.qr-status {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+.qr-status--paid {
+  color: var(--good);
+  font-weight: 700;
+}
+.qr-banks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.qr-banks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.qr-banks a:hover {
+  border-color: var(--text);
+}
+@media (min-width: 768px) {
+  .qr-banks-label,
+  .qr-banks {
+    display: none; /* банкны апп холбоос зөвхөн утсан дээр хэрэгтэй */
+  }
+}
+
 .supporter-list {
   list-style: none;
   margin: 0;
@@ -1033,8 +1068,7 @@ button:hover .arrow {
   gap: 0.5rem;
 }
 .footer-brand {
-  font: 700 clamp(2rem, 8vw, 4.5rem) / 1 var(--font-display);
-  letter-spacing: -0.03em;
+  font: 700 1.25rem / 1.2 var(--font-display);
 }
 
 /* ---------- Reveal animations (only when JS is on) ---------- */

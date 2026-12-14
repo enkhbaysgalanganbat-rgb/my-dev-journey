@@ -100,6 +100,120 @@ function renderThanks() {
   coffeeThanks.hidden = false;
 }
 
+
+// ---------- QPay QR (api/invoice.js сервер функц) ----------
+const qrPanel = document.getElementById("qr-panel");
+const qrImage = document.getElementById("qr-image");
+const qrAmount = document.getElementById("qr-amount");
+const qrStatus = document.getElementById("qr-status");
+const qrBanks = document.getElementById("qr-banks");
+const qrBanksLabel = document.getElementById("qr-banks-label");
+
+const POLL_MS = 4000;
+const POLL_LIMIT_MS = 10 * 60 * 1000; // 10 минут хүлээнэ
+let qrState = null; // { status, amount }
+let pollTimer = null;
+
+function renderQrStatus() {
+  if (!qrState) return;
+  const keys = {
+    loading: "support.qrLoading",
+    pending: "support.qrPending",
+    paid: "support.qrPaid",
+    failed: "support.qrFailed",
+    expired: "support.qrExpired",
+    unavailable: "support.qrUnavailable",
+  };
+  qrStatus.textContent = t(keys[qrState.status]);
+  qrStatus.classList.toggle("qr-status--paid", qrState.status === "paid");
+  qrImage.alt = t("support.qrAlt");
+  qrAmount.textContent = qrState.amount ? formatMNT(qrState.amount) : "";
+}
+
+function stopPolling() {
+  clearInterval(pollTimer);
+  pollTimer = null;
+}
+
+function toImageSrc(qr) {
+  if (!qr) return "";
+  if (qr.startsWith("data:image/") || qr.startsWith("https://")) return qr;
+  return `data:image/png;base64,${qr}`;
+}
+
+function renderBankLinks(urls) {
+  qrBanks.replaceChildren();
+  const safe = urls.filter((u) => u && typeof u.link === "string" && !/^(javascript|data):/i.test(u.link));
+  safe.forEach((u) => {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = u.link;
+    a.textContent = u.name || "Bank";
+    a.rel = "noopener noreferrer";
+    li.append(a);
+    qrBanks.append(li);
+  });
+  qrBanksLabel.hidden = safe.length === 0;
+}
+
+function startPolling(id) {
+  stopPolling();
+  const startedAt = Date.now();
+  pollTimer = setInterval(async () => {
+    if (Date.now() - startedAt > POLL_LIMIT_MS) {
+      stopPolling();
+      qrState.status = "expired";
+      renderQrStatus();
+      return;
+    }
+    try {
+      const res = await fetch(`/api/invoice-status?id=${encodeURIComponent(id)}`);
+      if (!res.ok) return;
+      const { status } = await res.json();
+      if (status === "paid" || status === "failed") {
+        stopPolling();
+        qrState.status = status;
+        if (status === "paid") qrImage.hidden = true;
+        renderQrStatus();
+      }
+    } catch {
+      /* сүлжээ түр тасарсан бол дараагийн удаа дахин шалгана */
+    }
+  }, POLL_MS);
+}
+
+async function requestInvoice(name, cups) {
+  stopPolling();
+  qrPanel.hidden = false;
+  qrImage.hidden = true;
+  renderBankLinks([]);
+  qrState = { status: "loading", amount: cups * COFFEE_PRICE };
+  renderQrStatus();
+
+  try {
+    const res = await fetch("/api/invoice", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, cups }),
+    });
+    if (!res.ok) throw new Error(`invoice-${res.status}`);
+    const invoice = await res.json();
+    const src = toImageSrc(invoice.qrImage);
+    if (!src) throw new Error("no-qr");
+
+    qrImage.src = src;
+    qrImage.hidden = false;
+    renderBankLinks(invoice.urls || []);
+    qrState = { status: "pending", amount: invoice.amount };
+    renderQrStatus();
+    if (invoice.id) startPolling(invoice.id);
+  } catch {
+    // file:// дээр нээсэн эсвэл түлхүүр тохируулаагүй үед
+    qrState = { status: "unavailable", amount: 0 };
+    renderQrStatus();
+  }
+}
+
 cupButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     cupButtons.forEach((b) => {
@@ -141,12 +255,14 @@ coffeeForm.addEventListener("submit", (event) => {
   donorMessage.value = "";
   renderSupporters();
   renderTotal();
+  requestInvoice(name, lastThanks.cups);
 });
 
 document.addEventListener("langchange", () => {
   renderSupporters();
   renderTotal();
   renderThanks();
+  renderQrStatus();
 });
 
 renderSupporters();

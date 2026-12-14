@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Mono:wght@400;600&display=swap"
     rel="stylesheet"
   />
 
@@ -40,7 +40,7 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="logo" href="#top" aria-label="MY DEV JOURNEY — top">MDJ<span class="accent-dot">.</span></a>
+      <a class="logo" href="#top" aria-label="MY DEV JOURNEY — top">MY DEV JOURNEY</a>
 
       <button
         class="menu-btn"
@@ -79,9 +79,9 @@
         <div class="hero-copy">
           <p class="eyebrow reveal" data-i18n="hero.eyebrow"></p>
 
-          <h1 id="hero-title" class="hero-title" aria-label="MY DEV JOURNEY.">
+          <h1 id="hero-title" class="hero-title" aria-label="MY DEV JOURNEY">
             <span class="hero-line" aria-hidden="true" data-split>MY DEV</span>
-            <span class="hero-line hero-line--indent" aria-hidden="true" data-split>JOURNEY<span class="accent-dot">.</span></span>
+            <span class="hero-line" aria-hidden="true" data-split>JOURNEY</span>
           </h1>
 
           <p class="hero-statement reveal" data-i18n="hero.statement"></p>
@@ -92,15 +92,6 @@
             </a>
           </div>
         </div>
-
-        <figure class="hero-visual reveal reveal--image">
-          <div class="visual-frame" role="img" data-i18n-attr="aria-label:hero.visualAlt">
-            <span class="visual-code" aria-hidden="true">&lt;/&gt;</span>
-            <span class="visual-circle" aria-hidden="true"></span>
-            <span class="visual-grid" aria-hidden="true"></span>
-          </div>
-          <figcaption class="visual-caption" data-i18n="hero.caption"></figcaption>
-        </figure>
 
         <div id="about" class="hero-about reveal">
           <p class="label" data-i18n="hero.aboutLabel"></p>
@@ -119,10 +110,6 @@
         </div>
       </div>
 
-      <a class="scroll-indicator" href="#journey">
-        <span data-i18n="hero.scroll"></span>
-        <span class="scroll-line" aria-hidden="true"></span>
-      </a>
     </section>
 
     <!-- 02 LEARNING JOURNEY -->
@@ -327,6 +314,16 @@ if (button) {
           </form>
 
           <p id="coffee-thanks" class="thanks" role="status" hidden></p>
+
+          <!-- QPay QR: api/invoice.js сервер функцээс ирнэ -->
+          <div id="qr-panel" class="qr-panel" hidden>
+            <p class="label" data-i18n="support.qrTitle"></p>
+            <img id="qr-image" class="qr-image" src="" alt="" width="220" height="220" hidden />
+            <p id="qr-amount" class="qr-amount"></p>
+            <p id="qr-status" class="qr-status" role="status" aria-live="polite"></p>
+            <p id="qr-banks-label" class="label qr-banks-label" data-i18n="support.qrBanks" hidden></p>
+            <ul id="qr-banks" class="qr-banks"></ul>
+          </div>
         </div>
 
         <div class="supporters reveal">
@@ -339,7 +336,7 @@ if (button) {
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-brand">MY DEV JOURNEY<span class="accent-dot">.</span></p>
+      <p class="footer-brand">Энхбаясгалан</p>
       <p data-i18n="footer.tagline"></p>
       <p class="fine-print"><span data-i18n="footer.built"></span>, <span id="year"></span></p>
       <a class="text-link" href="#top">
