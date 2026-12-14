@@ -87,11 +87,11 @@ const I18N = {
 
     "next.title": "Цаашид",
     "next.learn": "Сурах",
-    "next.learnBody": "TODO: Юу сурах вэ",
+    "next.learnBody": "Вэб болон апп хийхэд хэрэгтэй бусад програмчлалын хэлийг сурна. Ингэснээр нэг санааг вэб дээр ч, утсан дээр ч хийж чаддаг болно.",
     "next.build": "Хийх",
-    "next.buildBody": "TODO: Ямар төсөл хийх вэ",
+    "next.buildBody": "Бодит онлайн дэлгүүрийн вэб сайт хийж, түүнийгээ startup болгон хөгжүүлэхээр төлөвлөж байна. Мөн холбооны вэб сайт хийх төлөвлөгөөтэй.",
     "next.grow": "Сайжрах",
-    "next.growBody": "TODO: Юугаа сайжруулах вэ",
+    "next.growBody": "Бизнесийн шаардлагыг зөв, тодорхой гаргаж сурмаар байна. Үүнээс гадна харилцааны болон зөөлөн ур чадвар, кодын мэдлэгээ сайжруулна.",
 
     "support.title": "Кофе авч өгөөч",
     "support.lead": "Сайт таалагдсан бол нэг кофе авч өгөөрэй.",
@@ -207,11 +207,11 @@ const I18N = {
 
     "next.title": "Next",
     "next.learn": "Learn",
-    "next.learnBody": "TODO: What to learn",
+    "next.learnBody": "I will learn other programming languages for building websites and apps. That way I can turn one idea into both a website and a mobile app.",
     "next.build": "Build",
-    "next.buildBody": "TODO: What project to make",
+    "next.buildBody": "I plan to build a real online shop website and grow it into a startup. I also plan to make a website for an association.",
     "next.grow": "Improve",
-    "next.growBody": "TODO: What to get better at",
+    "next.growBody": "I want to learn to define business requirements clearly. I also want to improve my communication, soft skills and coding knowledge.",
 
     "support.title": "Buy me a coffee",
     "support.lead": "If you liked the site, buy me a coffee.",
