@@ -3,9 +3,9 @@
    Breakpoints → responsive.css
    ========================================================= */
 :root {
-  --font-display: "Noto Sans", system-ui, sans-serif; /* Монгол, англи хоёуланд тохиромжтой */
-  --font-body: "Noto Sans", system-ui, sans-serif;
-  --font-mono: "Noto Sans Mono", ui-monospace, monospace;
+  --font-display: "Onest", system-ui, sans-serif; /* Кирилл үсэгт зориулсан, Монгол англи хоёуланд тохиромжтой */
+  --font-body: "Onest", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --fs-hero: clamp(2.6rem, 9vw, 4.5rem);
   --fs-h2: clamp(1.8rem, 4vw, 2.6rem);
